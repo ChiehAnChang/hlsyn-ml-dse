@@ -1,0 +1,21 @@
+project:
+  name: hlsyn-ml-dse
+  random_seed: 42
+
+paths:
+  raw_data: data/raw
+  interim_data: data/interim
+  processed_data: data/processed
+  models: artifacts/models
+  predictions: artifacts/predictions
+  metrics: artifacts/metrics
+  figures: reports/figures
+  tables: reports/tables
+
+data:
+  target_column: null
+  group_column: null
+
+mlflow:
+  experiment_name: hlsyn-qor-prediction
+  tracking_uri: null

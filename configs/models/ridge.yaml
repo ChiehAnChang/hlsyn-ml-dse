@@ -1,0 +1,3 @@
+model:
+  name: ridge
+  alpha: 1.0
