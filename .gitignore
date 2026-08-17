@@ -15,6 +15,8 @@ dist/
 # MLflow
 mlruns/
 mlartifacts/
+/mlflow.db
+/notebooks/mlflow.db
 
 # Project data (keep directory placeholders)
 data/raw/*
@@ -32,9 +34,8 @@ artifacts/predictions/*
 artifacts/metrics/*
 !artifacts/metrics/.gitkeep
 
-# Generated reports (keep directory placeholders)
-reports/figures/*
-!reports/figures/.gitkeep
+# Report figures are versioned so EXPERIMENT_REPORT.md renders on GitHub.
+# Generated report tables remain local.
 reports/tables/*
 !reports/tables/.gitkeep
 

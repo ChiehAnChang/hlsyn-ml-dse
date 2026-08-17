@@ -1,5 +1,46 @@
+# Random Forest regression configuration
+# Defaults are used before or without tuning; the global seed is injected by
+# hlsyn.config and does not belong in this model-specific file.
+
 model:
   name: random_forest
-  n_estimators: 300
-  random_state: 42
-  n_jobs: -1
+  defaults:
+    n_estimators: 300
+    n_jobs: -1
+
+  tuning:
+    enabled: true
+    sampler: tpe
+    n_trials: 20
+    cv_folds: 3
+    scoring: neg_mean_absolute_error
+
+    search_space:
+      n_estimators:
+        type: int
+        low: 150
+        high: 450
+        step: 50
+
+      max_depth:
+        type: int
+        low: 8
+        high: 32
+        step: 4
+
+      min_samples_split:
+        type: int
+        low: 2
+        high: 10
+
+      min_samples_leaf:
+        type: int
+        low: 1
+        high: 5
+
+      max_features:
+        type: categorical
+        choices:
+          - sqrt
+          - 0.5
+          - 1.0

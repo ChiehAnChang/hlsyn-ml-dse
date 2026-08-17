@@ -1,3 +1,9 @@
+# Dummy baseline configuration
+# DummyRegressor is intentionally not hyperparameter-tuned.
+
 model:
   name: dummy
-  strategy: median
+  defaults:
+    strategy: median
+  tuning:
+    enabled: false

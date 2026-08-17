@@ -1,3 +1,22 @@
+# Ridge regression configuration
+# `alpha` is retained as a simple fallback/default value for compatibility.
+# The notebooks select the final alpha with Optuna using the search space below.
+
 model:
   name: ridge
-  alpha: 1.0
+  defaults:
+    alpha: 1.0
+
+  tuning:
+    enabled: true
+    sampler: tpe
+    n_trials: 15
+    cv_folds: 3
+    scoring: neg_mean_absolute_error
+
+    search_space:
+      alpha:
+        type: float
+        low: 0.001
+        high: 1000.0
+        log: true

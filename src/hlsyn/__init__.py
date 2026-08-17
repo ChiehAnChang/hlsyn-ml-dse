@@ -1,3 +1,6 @@
-"""HLSyn ML-assisted design space exploration package."""
+"""HLSyn 的 ML 輔助設計空間探索套件。
+
+此頂層套件只公開套件版本；資料、建模、追蹤與 DSE 邏輯分別放在對應子套件。
+"""
 
 __version__ = "0.1.0"

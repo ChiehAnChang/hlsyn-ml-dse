@@ -1,1 +1,4 @@
-"""Project visualization utilities."""
+"""HLSyn 報告圖表的共用視覺化工具。
+
+所有函式回傳 figure，路徑建立與固定輸出品質則集中由 ``save_figure`` 處理。
+"""
