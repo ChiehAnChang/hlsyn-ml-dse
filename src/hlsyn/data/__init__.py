@@ -1,1 +1,4 @@
-"""Data loading and lifecycle utilities."""
+"""HLSyn 原始資料的下載、探索、載入與扁平化工具。
+
+此子套件處理資料生命週期，但不包含特徵選擇或模型訓練。
+"""

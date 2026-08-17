@@ -1,11 +1,12 @@
 project:
   name: hlsyn-ml-dse
-  random_seed: 42
+  random_seed: 2026
 
 paths:
-  raw_data: data/raw
-  interim_data: data/interim
-  processed_data: data/processed
+  raw_data: data/raw/hlsyn_kaggle
+  design_data: data/raw/hlsyn_kaggle/train_data/data/designs
+  interim_dataset: data/interim/hlsyn_design_points.parquet
+  processed_dataset: data/processed/hlsyn_regression.parquet
   models: artifacts/models
   predictions: artifacts/predictions
   metrics: artifacts/metrics
@@ -13,9 +14,42 @@ paths:
   tables: reports/tables
 
 data:
-  target_column: null
-  group_column: null
+  source:
+    kaggle_competition: machine-learning-contest-for-high-level-synthesis
+    representative_design: v21/2mm.json
+  validity_column: valid
+  latency_target: perf
+  resource_target: util-LUT
+  group_column: kernel
+  metadata_columns:
+    - version
+    - kernel
+    - configuration
+  feature_prefixes:
+    - __PARA__
+    - __PIPE__
+    - __TILE__
+
+modeling:
+  sequence:
+    - dummy
+    - ridge
+    - random_forest
+    - xgboost
+
+dse:
+  target_pareto_recall: 0.5
 
 mlflow:
-  experiment_name: hlsyn-qor-prediction
   tracking_uri: null
+  database: mlflow.db
+  artifact_root: artifacts/models/mlflow
+  experiments:
+    random_row_latency: hlsyn_random_row_latency
+    kernel_aware_latency: hlsyn_kernel_aware_latency
+    random_row_lut: hlsyn_random_row_lut
+  serialization:
+    default_format: skops
+    xgboost_format: cloudpickle
+    skops_trusted_types:
+      - numpy.dtype

@@ -1,1 +1,4 @@
-"""Design space exploration utilities."""
+"""HLSyn 設計空間探索（DSE）工具。
+
+目前提供多目標 Pareto 判斷、分層與評估預算回收分析。
+"""
